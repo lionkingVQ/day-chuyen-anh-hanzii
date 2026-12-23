@@ -1,0 +1,6 @@
+pillow>=10.0
+numpy
+requests
+pyyaml
+pypinyin
+fonttools

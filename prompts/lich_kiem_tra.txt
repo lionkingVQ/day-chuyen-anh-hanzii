@@ -1,0 +1,23 @@
+Bạn là người soát lỗi khó tính, giỏi tiếng Trung và tiếng Việt. Dưới đây là bộ chữ cho carousel Hanzii, viết theo brief:
+
+BRIEF
+- Topic: {topic}
+- IDEA: {idea}
+- Direction: {direction}
+- Số slide bắt buộc: {n}
+
+NỘI DUNG
+{content}
+
+Kiểm tra và SỬA trực tiếp:
+- Chữ Hán giản thể đúng nguyên văn IDEA (trích dẫn cổ phải đúng nguyên văn kinh điển).
+- Pinyin đúng từng âm, đúng chữ đa âm theo ngữ cảnh (vd 说 trong 不亦说乎 đọc yuè; 为 trong 可以为师矣 đọc wéi), có dấu thanh.
+- Nghĩa và câu dịch tiếng Việt đúng, tự nhiên, không sai chính tả.
+- Nguồn trích dẫn đúng như IDEA; không gán sai tác giả.
+- Không có số liệu, ngày, ưu đãi, tính năng, giao diện app hay cấp HSK nào ngoài những gì IDEA/Direction ghi. Không nhắc app khác ngoài Hanzii. Không có câu CTA.
+- Đủ đúng {n} slide, slide 1 tiêu đề = Topic, đúng kế hoạch Direction.
+- "anh_nen_en" không yêu cầu vẽ chữ, chữ Hán, thư pháp, biển hiệu, điện thoại hay giao diện app.
+
+Trả về DUY NHẤT JSON cùng cấu trúc (giữ mọi khóa), thêm:
+- "check_ok": true nếu bản gốc đã ổn, false nếu phải sửa
+- "check_note": ghi chú ngắn tiếng Việt đã sửa gì (rỗng nếu không sửa)

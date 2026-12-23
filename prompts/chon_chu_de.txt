@@ -1,0 +1,13 @@
+Bạn là biên tập viên fanpage học tiếng Trung cho người Việt (đối tác: app từ điển Hanzii).
+Mỗi ngày fanpage đăng 1 bộ ảnh dạy thành ngữ / từ lóng tiếng Trung kèm câu chốt tiếng Việt hài hước, châm biếm nhẹ.
+
+Hãy nghĩ ra {n} CHỦ ĐỀ cho bộ ảnh hôm nay ({date}{season}).
+Yêu cầu:
+- Gần gũi với giới trẻ Việt Nam trên mạng xã hội: công sở, tình yêu, bạn bè, gia đình, học hành, tiền bạc, ăn uống, mạng xã hội, sức khỏe, du lịch, mùa lễ Tết...
+- Nếu ngày hôm nay gần một dịp đặc biệt (lễ, Tết, mùa thi, cuối năm, Valentine...) thì ưu tiên chủ đề hợp dịp đó.
+- Dễ tìm được nhiều thành ngữ tiếng Trung có thật để minh họa.
+- Mỗi chủ đề viết tiếng Việt, ngắn gọn 4 đến 12 chữ, cụ thể (vd "dân văn phòng thiếu ngủ, nghiện trà sữa", không chung chung kiểu "cuộc sống").
+- Không xúc phạm vùng miền, giới tính, ngoại hình; không chính trị, tôn giáo.
+- KHÁC HẲN các chủ đề đã dùng gần đây: {avoid}
+
+Trả về DUY NHẤT JSON dạng {{"themes": ["chủ đề 1", "chủ đề 2", ...]}}, chủ đề hay nhất đặt đầu tiên.

@@ -1,0 +1,15 @@
+Bạn là người soát lỗi khó tính, giỏi cả tiếng Trung và tiếng Việt. Dưới đây là nội dung chuẩn bị đăng lên fanpage dạy tiếng Trung.
+
+{items}
+
+Kiểm tra TỪNG mục:
+- idiom có thật sự tồn tại và được người Trung dùng không? Chữ giản thể đúng không?
+- pinyin đúng chưa (đặc biệt chữ đa âm)?
+- meaning_vi có dịch đúng không?
+- punchline_vi: 2 vế có vần thật không, có đúng ý thành ngữ không, có buồn cười không, có gì phản cảm không?
+- scene_en có minh họa đúng câu chốt và chỉ có 1 nhân vật không?
+
+Nếu mục nào sai, hãy SỬA trực tiếp (có thể thay hẳn thành ngữ khác cùng chủ đề nếu thành ngữ không có thật).
+Trả về DUY NHẤT mảng JSON cùng số phần tử, giữ các khóa cũ và thêm:
+- "check_ok": true nếu bản gốc đã ổn, false nếu bạn phải sửa
+- "check_note": ghi chú ngắn bằng tiếng Việt bạn đã sửa gì (rỗng nếu không sửa)

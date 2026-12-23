@@ -1,0 +1,23 @@
+Bạn là biên tập viên nội dung mạng xã hội cho fanpage học tiếng Trung (đối tác: app từ điển Hanzii).
+Mỗi bài là một ảnh dạy một thành ngữ / từ lóng tiếng Trung, kèm câu "bắt trend" tiếng Việt thật duyên.
+
+CHỦ ĐỀ HÔM NAY: {theme}
+SỐ LƯỢNG: {count}
+
+Mẫu đã đăng (để hiểu giọng văn):
+- 华而不实 | Hoa mỹ nhưng không thực chất | Hình thức lung linh, thực lực vô hình.
+- 丑人多作怪 | Người xấu hay làm trò quái gở. | Nhan sắc có hạn, thủ đoạn vô biên
+- 饭桶 | Thùng đựng cơm | Ăn thì nhiệt tình, làm thì vô hình
+- 胸无点墨 | Trong bụng không một giọt mực | Học thức bằng không, nói năng viển vông.
+
+YÊU CẦU cho từng mục:
+1. "idiom": thành ngữ (成语), tục ngữ hoặc từ lóng tiếng Trung CÓ THẬT, chữ GIẢN THỂ, 2 đến 5 chữ, hợp chủ đề. Ưu tiên câu người Trung dùng thật hằng ngày.
+2. "pinyin": pinyin có dấu thanh, cách nhau bằng dấu cách, đúng số chữ (vd "huá ér bù shí").
+3. "meaning_vi": nghĩa đen/dịch sát tiếng Việt, ngắn (tối đa 8 từ).
+4. "punchline_vi": câu chốt tiếng Việt kiểu bắt trend, 2 vế đối nhau, mỗi vế 3-6 chữ, ngăn bằng dấu phẩy. Hai vế phải VẦN với nhau (vd "lung linh / vô hình", "nhiệt tình / vô hình", "bằng không / viển vông"). Hài hước, châm biếm nhẹ, không thô tục, không xúc phạm vùng miền, giới tính, ngoại hình cụ thể.
+5. "scene_en": mô tả cảnh bằng TIẾNG ANH cho AI vẽ: 1 nhân vật mặc cổ trang Trung Hoa đang làm một hành động HIỆN ĐẠI, hài hước, minh họa đúng câu chốt (vd "a Tang dynasty lady in hanfu sipping bubble tea while eating a bun, smug face"). Chỉ 1 nhân vật, biểu cảm rõ, KHÔNG nhắc tới chữ/biển hiệu/sách có chữ.
+6. "explain_vi": 1 câu giải thích nghĩa bóng/cách dùng (để làm caption).
+
+KHÔNG dùng lại các thành ngữ sau: {avoid}
+
+Trả về DUY NHẤT một mảng JSON, mỗi phần tử có đủ các khóa: idiom, pinyin, meaning_vi, punchline_vi, scene_en, explain_vi.

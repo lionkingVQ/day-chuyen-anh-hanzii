@@ -1,0 +1,96 @@
+# ============================================================
+#  CẤU HÌNH DÂY CHUYỀN ẢNH THÀNH NGỮ – sửa file này, không cần sửa code
+# ============================================================
+
+# Số ảnh nội dung mỗi ngày (chưa tính 2 ảnh CTA cuối)
+so_anh_moi_ngay: 4
+
+# Chủ đề: nếu chạy không kèm --theme thì AI tự nghĩ chủ đề mới mỗi ngày (không trùng các ngày trước,
+# lưu ở data/used_themes.txt). Đặt false để lấy lần lượt theo danh sách bên dưới.
+chu_de_tu_dong: true
+# Danh sách dự phòng: dùng khi chu_de_tu_dong: false, hoặc khi AI tạm lỗi
+chu_de:
+  - "chê đồng nghiệp lười biếng nơi công sở"
+  - "người yêu cũ và chuyện tình cảm"
+  - "dân văn phòng thiếu ngủ, nghiện trà sữa"
+  - "bạn bè sống ảo, thích khoe khoang"
+  - "sếp và deadline"
+  - "học sinh sinh viên mùa thi"
+  - "ăn uống, giảm cân thất bại"
+  - "tiết kiệm tiền nhưng tiêu hoang"
+
+# ---------------- Gemini (viết nội dung) ----------------
+gemini:
+  # Thử lần lượt, model nào tài khoản dùng được thì dùng (đều có bản miễn phí)
+  models:
+    - gemini-3.6-flash
+    - gemini-3.8-flash
+    - gemini-3.5-flash-lite
+    - gemini-2.5-flash
+  tu_kiem_tra: true     # chạy thêm 1 lượt AI soát lỗi: thành ngữ có thật, nghĩa đúng, câu có vần
+
+# ---------------- Vẽ nhân vật ----------------
+ve_anh:
+  # thứ tự ưu tiên: cloudflare (cần key, ~200 ảnh/ngày miễn phí) -> pollinations (không cần key, chậm, 45 giây/ảnh)
+  nha_cung_cap: [cloudflare, pollinations]
+  cloudflare_model: "@cf/black-forest-labs/flux-1-schnell"
+  cloudflare_steps: 6           # 4-8, cao hơn đẹp hơn nhưng tốn hạn mức hơn
+  # Phong cách vẽ. "random" = mỗi ngày bốc ngẫu nhiên 1 phong cách bên dưới (cả bộ trong ngày dùng chung 1 phong cách)
+  phong_cach: random
+  danh_sach_phong_cach:
+    risograph: "flat vintage Chinese poster illustration, risograph print, halftone dots, bold colored outlines, slightly misregistered colors"
+    chibi: "cute chibi cartoon, thick clean outlines, soft cel shading, sticker style, big expressive face"
+    thuy_mac: "playful Chinese ink wash painting with bright watercolor accents, loose brush strokes, comic expression"
+    popart: "pop art comic style, bold black outlines, ben-day dots, saturated colors, dramatic expression"
+    giay_cat: "Chinese paper-cut art style, layered red and gold paper, cute character, crisp shapes"
+    anime90: "1990s anime screenshot style, cel animation, vivid colors, exaggerated funny expression"
+  # Thêm vào mọi prompt vẽ (để AI KHÔNG vẽ chữ và để dễ tách nền)
+  hau_to_prompt: "single character, upper body, isolated on plain pure white background, no text, no letters, no watermark, no frame"
+
+# ---------------- Bố cục ảnh ----------------
+bo_cuc:
+  rong: 1080
+  cao: 1440                  # tỷ lệ dọc 3:4 theo quy định công ty
+  le_an_toan: 0.065          # lề an toàn = 6,5% chiều ngang, chữ và hình không vượt ra ngoài
+  # Ảnh nền riêng (vd do designer làm, cỡ bất kỳ, sẽ tự co). Để trống = tự vẽ nền theo bảng màu
+  anh_nen: ""
+  # Màu Hanzii: xanh coban / xanh than + trắng + điểm nhấn đỏ. Mỗi ngày bốc 1 bộ
+  bang_mau:
+    # A: nền trắng, chữ Hán xanh coban, nhấn đỏ
+    - {tren: "#ffffff", duoi: "#eef4ff", hoa_tiet: "#dfe9fb", the: "#ffffff", vien_the: "#c5d6f5", khung_hinh: "#dbe7fc", chu_han: "#1f4fc2", hop: "#d32f2f", nghia: "#333333", chu_cta: "#1f4fc2"}
+    # B: nền xanh than, thẻ trắng, nhấn đỏ
+    - {tren: "#0b2a5b", duoi: "#0b2a5b", hoa_tiet: "#1b407c", the: "#ffffff", vien_the: "#ffffff", khung_hinh: "#dbe7fc", chu_han: "#0b2a5b", hop: "#d32f2f", nghia: "#333333", chu_cta: "#ffffff"}
+  viet_hoa_cau_chot: true    # câu trong khung viết HOA như bộ mẫu
+
+# ---------------- 2 ảnh CTA cuối ----------------
+cta:
+  chu_trong_khung: "CODE"      # ảnh CTA thứ 1 ghi chữ này; ảnh thứ 2 để trống ô để nhân viên tự ghép mã
+  uu_dai: "-50% KHI NÂNG CẤP"
+  huong_dan: "Nhập mã CODE khi nâng cấp Hanzii"             # dưới ô, ảnh có chữ CODE
+  huong_dan_o_trong: "Nhập mã trên khi nâng cấp Hanzii"     # dưới ô trống (mã thật do nhân viên ghép vào ô)
+  logo: "assets/hanzii_logo.png"
+
+# ---------------- Lịch content (Google Sheet) ----------------
+# Thứ 2–6: đọc dòng có "Ngày đăng" = hôm nay trong tab Content Calendar và làm bộ carousel cho Hanzii.
+# Sheet phải để chia sẻ "Bất kỳ ai có đường liên kết đều xem được". Ngày không có trong lịch -> làm bộ thành ngữ.
+lich:
+  bat: true
+  # ID sheet: điền LICH_SHEET_ID trong .env (hoặc điền thẳng ở đây). Trống cả hai = không dùng lịch, ngày nào cũng làm bộ thành ngữ.
+  sheet_id: ""
+  tab: "Content Calendar"
+  rong: 1440
+  cao: 1920
+  lam_cuoi_tuan: false
+  # Chỉ làm khi cột Trạng thái là một trong các giá trị này (vd ["Sẵn sàng gen", "Cần sửa"]). Để trống = làm mọi dòng.
+  chi_lam_khi_trang_thai: []
+  # Thêm vào prompt ảnh nền. Không nhắc tới "chữ Hán/thư pháp" vì AI vẽ lại càng hay vẽ chữ.
+  hau_to_anh_nen: "wordless pure illustration, objects and scenery only, blank plain surfaces, clean minimal composition, no frame"
+  so_lan_ve_lai: 3          # ảnh nền có chữ (Gemini nhìn ảnh để kiểm tra) thì vẽ lại tối đa ngần này lần
+
+# ---------------- Tin nhắn gửi nhóm chat ----------------
+# {CHU_DE} = chủ đề viết HOA, {chu_de} = chủ đề viết thường
+tin_nhan: |
+  📚 [eUp AFFILIATE] BỘ CONTENT MỚI: {CHU_DE} @All
+  Team gửi cả nhà bộ content tiếng Trung chủ đề "{chu_de}" dành cho Hanzii, với những kiến thức dễ áp dụng và phù hợp để chia sẻ tới người theo dõi. ✨
+  👉 Các đối tác tham khảo, chọn nội dung phù hợp để lên bài nhé! Ai cần ghép mã Affiliate vào ảnh thì nhắn Admin kèm tên app và CODE để team hỗ trợ.
+  Chúc cả nhà lên bài nhiều tương tác và có thêm đơn mới! 💙

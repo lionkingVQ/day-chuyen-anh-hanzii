@@ -1,0 +1,19 @@
+# Khóa riêng, không bao giờ đưa lên
+.env
+.env.*
+!.env.example
+
+# Kết quả và dữ liệu chạy hằng ngày của từng máy
+out/
+logs/
+data/
+assets/tinh_nang/
+
+# Bản sao lưu, file nén
+backup_*/
+*.zip
+
+__pycache__/
+.venv/
+venv/
+.claude/

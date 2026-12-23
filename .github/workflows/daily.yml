@@ -1,0 +1,37 @@
+# (Tùy chọn) Chạy trên GitHub Actions. Mặc định chỉ chạy khi bấm "Run workflow" (cần thêm secrets trước, xem HUONG_DAN.md mục 5).
+# Muốn tự chạy mỗi sáng 6h giờ Việt Nam: bỏ dấu # ở 2 dòng schedule bên dưới.
+# Kết quả: vào tab Actions > lần chạy mới nhất > tải "bo-anh" (file zip).
+name: Bo anh hang ngay
+on:
+  # schedule:
+  #   - cron: "0 23 * * *"      # 23:00 UTC = 6:00 sáng VN
+  workflow_dispatch:
+    inputs:
+      theme: {description: "Chủ đề (để trống = AI tự chọn)", required: false}
+permissions:
+  contents: write          # để lưu lại thành ngữ / chủ đề đã dùng
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Tạo bộ ảnh
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          LICH_SHEET_ID: ${{ secrets.LICH_SHEET_ID }}
+          THEME: ${{ github.event.inputs.theme }}
+        run: |
+          if [ -n "$THEME" ]; then python run.py all --theme "$THEME"; else python run.py all; fi
+      - name: Lưu thành ngữ và chủ đề đã dùng (để mai không trùng)
+        run: |
+          git config user.name "bot" && git config user.email "bot@users.noreply.github.com"
+          git add -f data/used_idioms.txt data/used_themes.txt; git commit -m "used idioms/themes $(date +%F)" && git push || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bo-anh
+          path: out/*/

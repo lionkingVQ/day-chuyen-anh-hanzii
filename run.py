@@ -217,6 +217,11 @@ def run_calendar(a, cfg):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):  # Windows: in được tiếng Việt cả khi ghi ra file log
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     common.load_env()
     cfg = common.load_config()
     p = argparse.ArgumentParser(description="Dây chuyền ảnh thành ngữ tiếng Trung")
